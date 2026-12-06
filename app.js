@@ -10,7 +10,7 @@ const AUDIO_EXT = /\.(mp3|m4a|aac|wav|ogg|oga|opus|flac|webm|weba|mp4)$/i;
 let songs = [];   // { id, name, url }
 let current = -1;
 
-/* ---------- Saugojimas (IndexedDB), kad dainos neišnyktų po perkrovimo ---------- */
+/* ---------- Storage (IndexedDB), so songs stay after a reload ---------- */
 const DB_NAME = "wave";
 const STORE = "songs";
 let dbPromise = null;
@@ -60,7 +60,7 @@ async function dbDelete(id) {
 function playSong(index) {
   if (index < 0 || index >= songs.length) return;
 
-  // Ta pati daina — tik pauzė / tęsimas, be paleidimo iš naujo
+  // Same song: just pause / resume, do not restart
   if (index === current && audio.src) {
     audio.paused ? audio.play().catch(() => {}) : audio.pause();
     return;
@@ -159,7 +159,7 @@ document.getElementById("next").onclick = () => {
 
 document.getElementById("prev").onclick = () => {
   if (!songs.length) return;
-  // Jei daina groja ilgiau nei 3 s — pradėti ją iš pradžių
+  // If the song has played for more than 3 s, restart it
   if (audio.currentTime > 3 && current !== -1) {
     audio.currentTime = 0;
     return;
@@ -174,7 +174,7 @@ audio.addEventListener("ended", () => {
 audio.addEventListener("play", () => { toggleBtn.textContent = "Ⅱ"; render(); });
 audio.addEventListener("pause", () => { toggleBtn.textContent = "▶"; render(); });
 
-/* ---------- Užrakinto ekrano / ausinių mygtukai ---------- */
+/* ---------- Lock screen / headphone buttons ---------- */
 function updateMediaSession() {
   if (!("mediaSession" in navigator) || current < 0) return;
   navigator.mediaSession.metadata = new MediaMetadata({ title: songs[current].name, artist: "Wave" });
@@ -187,13 +187,13 @@ if ("mediaSession" in navigator) {
   navigator.mediaSession.setActionHandler("previoustrack", () => document.getElementById("prev").click());
 }
 
-/* ---------- Paleidimas: atkurti išsaugotas dainas ---------- */
+/* ---------- Start-up: restore saved songs ---------- */
 (async () => {
   try {
     const saved = await dbAll();
     songs = saved.map(s => ({ id: s.id, name: s.name, url: URL.createObjectURL(s.blob) }));
   } catch (e) {
-    // IndexedDB nepasiekiama (pvz. privatus režimas) — veikia be išsaugojimo
+    // IndexedDB not available (e.g. private mode): works without saving
   }
   render();
 })();

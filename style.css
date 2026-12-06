@@ -88,3 +88,6 @@ footer {
 .controls { display: flex; justify-content: center; gap: 16px; }
 .controls button { background: #c4f56b; color: #10140b; }
 audio { width: min(100%, 400px); height: 35px; margin-top: 8px; }
+.track.active { outline: 1px solid #c4f56b; }
+.track button.remove { background: transparent; color: #9299a9; padding: 10px 12px; }
+.track button.remove:hover { color: #ff6b6b; }

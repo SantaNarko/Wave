@@ -2,6 +2,11 @@
 
 **A free, simple music player that runs in your browser.** No account, no ads, no uploads: your songs stay on your device.
 
+
+## Download
+
+**[⬇ Download Wave.html](../../releases/latest/download/Wave.html)** — open it in any browser (Windows, Mac, Linux or phone). Nothing to install.
+
 ## Features
 
 - Add songs from your computer or phone (MP3, M4A/AAC, WAV, FLAC, OGG, Opus, WebM).

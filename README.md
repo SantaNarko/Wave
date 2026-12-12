@@ -32,3 +32,9 @@ No build step and no dependencies: just `index.html`, `style.css` and `app.js`.
 ## License
 
 [MIT](LICENSE)
+
+## Updates
+
+Wave checks once a day whether a newer version is out and shows a small bar at the bottom with a download link.
+
+To build `Wave.html` yourself: `python3 tools/build.py v1.1.0`.

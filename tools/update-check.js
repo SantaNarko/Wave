@@ -1,4 +1,4 @@
-/* Update check for SantaNarko's web apps (one file, no libraries).
+/* Update check for Vakajank-cy's web apps (one file, no libraries).
    Usage, before the end of the body: set window.UPDATE_CHECK = { repo, version, name, file }
    in one script tag, then put this file in the next one (inject.py does both).
    Once a day it asks GitHub for the latest release. When it is newer, a small bar at the
